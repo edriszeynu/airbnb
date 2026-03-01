@@ -2,10 +2,6 @@ import { NextResponse } from "next/server";
 import getCurrentUser from "@/app/actions/getCurrentUser";
 import prisma from "@/app/lib/prismadb";
 
-interface IParams {
-  listingId: string;
-}
-
 export async function DELETE(
   request: Request,
   context: { params: Promise<{ listingId: string }> }
