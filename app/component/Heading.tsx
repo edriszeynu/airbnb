@@ -2,7 +2,7 @@
 interface headingProps{
     title:string;
     subtitle:string;
-    center:boolean
+    center?:boolean
 }
 
 const Heading:React.FC<headingProps> = ({title,subtitle,center}) => {

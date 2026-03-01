@@ -4,6 +4,8 @@ const formatedCountries = countries.map((country) => ({
   value: country.cca2,
   label: country.name.common,
   flag: country.flag,
+  latlng: country.latlng as [number, number],
+  region: country.region,
 }))
 
 const useCountries = () => {

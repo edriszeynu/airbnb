@@ -3,12 +3,12 @@ import getCurrentUser from "@/app/actions/getCurrentUser";
 import prisma from "@/app/lib/prismadb";
 
 interface IParams {
-  listingId?: string;
+  listingId: string;
 }
 
 export async function DELETE(
   request: Request,
-  { params }: { params: IParams }
+  context: { params: Promise<{ listingId: string }> }
 ) {
   try {
     const currentUser = await getCurrentUser();
@@ -20,7 +20,7 @@ export async function DELETE(
       );
     }
 
-    const { listingId } = params;
+    const { listingId } = await context.params;
 
     if (!listingId || typeof listingId !== "string") {
       return NextResponse.json(

@@ -7,6 +7,8 @@ export type CountrySelectValue = {
   flag: string
   label: string
   value: string
+  latlng: [number, number]
+  region: string
 }
 
 interface CountrySelectProps {
@@ -21,6 +23,8 @@ const CountrySelect = ({ value, onChange }: CountrySelectProps) => {
     value: item.value,
     label: item.label,
     flag: item.flag,
+    latlng: item.latlng,
+    region: item.region,
   }))
 
   return (

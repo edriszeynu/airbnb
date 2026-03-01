@@ -28,7 +28,7 @@ const ListingHead: React.FC<ListingHeadProps> = ({
     <>
       <Heading
         title={title}
-        subtitle={`${location?.label}, ${location?.region}`}
+        subtitle={location?.label || ''}
       />
 
       <div className="w-full h-[60vh] overflow-hidden rounded-xl relative">

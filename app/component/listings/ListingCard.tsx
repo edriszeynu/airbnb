@@ -1,8 +1,7 @@
 'use client'
 
 import useCountries from '@/app/hooks/useCountries'
-import { SafeListing, SafeUser } from '@/app/types'
-import { Listing, Reservation } from '@prisma/client'
+import { SafeListing, SafeReservation, SafeUser } from '@/app/types'
 import { useRouter } from 'next/navigation'
 import { useCallback, useMemo } from 'react'
 import { format } from 'date-fns'
@@ -11,7 +10,7 @@ import HeartButton from "@/app/component/HeartButton"
 
 interface ListingCardProps {
   data: SafeListing
-  reservation?: Reservation
+  reservation?: SafeReservation
   onAction?: (id: string) => void
   disabled?: boolean
   actionLabel?: string
@@ -34,8 +33,8 @@ const ListingCard = ({
   const location = getByValue(data.locationValue)
 
   const handleCancel = useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => {
-      e.stopPropagation()
+    (e?: React.MouseEvent<HTMLButtonElement>) => {
+      e?.stopPropagation()
 
       if (disabled) return
 
@@ -80,7 +79,7 @@ const ListingCard = ({
 
       <div className="mt-2">
         <p className="font-semibold text-lg truncate">
-          {location?.region}, {location?.label}
+          {location?.label}
         </p>
 
         <p className="text-gray-500 text-sm truncate">

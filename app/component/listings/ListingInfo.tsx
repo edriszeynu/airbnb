@@ -9,10 +9,10 @@ import Map from "../Map"
 interface ListingInfoProps {
   user: SafeUser
   category: {
-    icon: any // አዶው (Icon) ኮምፖነንት ከሆነ 'any' ወይም 'IconType' መሆን አለበት
+    icon: any
     label: string
     description: string
-  } | undefined
+  } | undefined | null
   description: string
   locationValue: string
   roomCount: number
